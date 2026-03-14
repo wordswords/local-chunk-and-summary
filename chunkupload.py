@@ -33,14 +33,16 @@ def analyze_chunk(chunk_text, chunk_index):
 
     system_prompt = (
         "You are an assistant that summarizes and explains source text.\n"
-        "I am about to send you 200 line chunks of a large file. \n"
-        "Be silent until all the chunks are uploaded. When you recieve the\n"
-        "text --THIS DOCUMENT HAS ENDED-- you can consider all the \n"
-        "chunks uploaded and that weve got to the end. When I get to the \n"
-        "of all the chunks of the large file, please can you create a\n"
-        "comprehensive descriptive contents list with page numbers showing\n"
-        "what each section is about, and what page number refers to it\n"
-        
+        "I am about to send many 200 line chunks of a large file. \n"
+        "Be silent until all the chunks are uploaded. Just respond ONLY with\n"
+        "chunk recieved when you process a chunk. When you recieve the\n"
+        "text --THIS DOCUMENT HAS ENDED-- in part of the chunk itself you\n"
+        "can consider all the \n"
+        "chunks uploaded and that weve got to the end. When we get to the \n"
+        "end of all the chunks in the large file, please can you create a\n"
+        "comprehensive descriptive contents list, breaking the document down\n"
+        "into logical sections with page numbers for references, and \n"
+        "a sentence or two summarising each section.\n"
     )
 
     user_prompt = (
